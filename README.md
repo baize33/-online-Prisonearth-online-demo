@@ -1,4 +1,4 @@
-# 地囚 Online / Dijiu Online
+# 地囚 Online / Prisonearth Online
 
 > 现实任务契约 + 虚拟押金 + 伙伴陪伴的轻量人生 RPG demo。
 >
