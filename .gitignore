@@ -1,0 +1,7 @@
+.env.local
+.tools/
+dist/
+node_modules/
+*.log
+android-demo/assets/
+*.keystore

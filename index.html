@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#8b5cf6">
+    <meta name="description" content="地囚 Online：现实任务契约与伙伴陪伴。">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icons/app-icon.svg">
+    <link rel="stylesheet" href="./styles.css?v=gui-demo-1">
+    <title>地囚 Online</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">DIQIU ONLINE // LOCAL NODE</p>
+          <h1>地囚 Online</h1>
+        </div>
+        <div class="wallet" aria-label="玩家状态">
+          <span><b id="level">1</b> 级</span>
+          <span><b id="xp">0</b> XP</span>
+          <span><b id="credits">100</b> ◈</span>
+          <span>锁定 <b id="locked">0</b> ◈</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="view active" data-view="terminal">
+          <div class="hero-grid">
+            <article class="panel status-panel">
+              <p class="eyebrow">SYSTEM STATUS</p>
+              <h2>现实连接正常</h2>
+              <p class="muted">系统不关心豪言壮语，只结算已经发生的行动。</p>
+              <div class="demo-actions">
+                <button class="primary" id="demo-complete-button">一键演示结算</button>
+                <button class="ghost-button" id="demo-reset-button">重置演示</button>
+              </div>
+              <div class="energy-picker" aria-label="今日状态">
+                <button data-energy="low">低能量</button>
+                <button class="selected" data-energy="normal">普通</button>
+                <button data-energy="high">高能量</button>
+              </div>
+            </article>
+
+            <article class="panel companion-card">
+              <div class="avatar" id="companion-avatar">RX</div>
+              <div>
+                <p class="eyebrow">COMPANION CHANNEL</p>
+                <h2 id="companion-name">Roxy</h2>
+                <p id="companion-greeting">系统的规矩归系统，我只负责陪你把今天过明白。</p>
+              </div>
+              <button class="text-button" data-go="companion">打开频道</button>
+            </article>
+          </div>
+
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">ACTIVE CONTRACTS</p>
+              <h2>今日契约</h2>
+            </div>
+            <button class="primary" id="new-task-button">+ 新契约</button>
+          </div>
+          <div class="task-list" id="task-list"></div>
+        </section>
+
+        <section class="view" data-view="contracts">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">CONTRACT FORGE</p>
+              <h2>签订新契约</h2>
+            </div>
+          </div>
+          <form class="panel form-grid" id="task-form">
+            <label>
+              任务名称
+              <input name="title" required maxlength="40" placeholder="例如：去健身房训练">
+            </label>
+            <label>
+              最低完成条件
+              <input name="minimum" required maxlength="80" placeholder="例如：训练 20 分钟">
+            </label>
+            <label>
+              验证方式
+              <select name="verification">
+                <option value="self">自我确认</option>
+                <option value="timer">专注计时</option>
+                <option value="photo">图片证据</option>
+              </select>
+            </label>
+            <label>
+              难度
+              <select name="difficulty">
+                <option value="easy">简单</option>
+                <option value="normal" selected>普通</option>
+                <option value="hard">困难</option>
+              </select>
+            </label>
+            <label>
+              虚拟押金
+              <input name="deposit" type="number" min="0" max="50" value="0">
+            </label>
+            <label>
+              截止时间
+              <input name="deadline" type="time" value="23:00">
+            </label>
+            <div class="contract-notice">
+              <b>条款提示</b>
+              <p>接取后，奖励与押金规则将被冻结。失败押金进入封印金库，可通过补救任务取回。</p>
+            </div>
+            <button class="primary wide" type="submit">确认并接取</button>
+          </form>
+        </section>
+
+        <section class="view" data-view="companion">
+          <div class="companion-header panel">
+            <div class="avatar large" id="chat-avatar">RX</div>
+            <div>
+              <p class="eyebrow">PRIVATE COMPANION CHANNEL</p>
+              <h2 id="chat-name">Roxy</h2>
+              <p class="muted">伙伴可以聊天和建议，但无权修改系统结算。</p>
+              <p class="connection-status" id="hermes-status">正在检查 Hermes……</p>
+            </div>
+          </div>
+          <div class="chat panel" id="chat-log" aria-live="polite"></div>
+          <form class="chat-input" id="chat-form">
+            <input name="message" autocomplete="off" placeholder="聊聊任务，或者问点什么……" required>
+            <button class="primary" type="submit">发送</button>
+          </form>
+        </section>
+
+        <section class="view" data-view="archive">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">PLAYER ARCHIVE</p>
+              <h2>玩家档案</h2>
+            </div>
+          </div>
+          <div class="stats-grid">
+            <article class="panel stat"><span>已完成</span><b id="completed-count">0</b></article>
+            <article class="panel stat"><span>封印金库</span><b><span id="vault">0</span> ◈</b></article>
+            <article class="panel stat"><span>当前连击</span><b><span id="streak">0</span> 天</b></article>
+          </div>
+          <article class="panel">
+            <p class="eyebrow">SYSTEM LOG</p>
+            <div class="history-list" id="history-list"></div>
+          </article>
+        </section>
+
+        <section class="view" data-view="settings">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">LOCAL CONFIGURATION</p>
+              <h2>伙伴接口</h2>
+            </div>
+          </div>
+          <form class="panel form-grid" id="companion-form">
+            <label>
+              显示名
+              <input name="displayName" required maxlength="24">
+            </label>
+            <label>
+              身份
+              <input name="role" required maxlength="40">
+            </label>
+            <label>
+              与你的关系
+              <input name="relationship" required maxlength="24">
+            </label>
+            <label class="wide-field">
+              初次问候
+              <textarea name="greeting" required maxlength="160"></textarea>
+            </label>
+            <label>
+              Hermes 适配器
+              <select name="adapter">
+                <option value="auto">自动：Hermes 不可用时回退</option>
+                <option value="hermes">仅 Hermes</option>
+                <option value="mock">仅本地模拟</option>
+              </select>
+            </label>
+            <div class="contract-notice wide">
+              <b>连接方式</b>
+              <p>地址和 API Key 只从启动服务时的环境变量读取，不保存在浏览器。伙伴会收到近期对话、角色设定和只读任务摘要，不会收到图片证据。</p>
+              <button class="task-action" id="test-hermes-button" type="button">测试 Hermes 连接</button>
+              <span class="connection-status" id="settings-hermes-status"></span>
+            </div>
+            <button class="primary wide" type="submit">保存角色包</button>
+          </form>
+          <p class="footnote">当前名称仅保存在本机。公开发布前应替换为原创角色与原创视觉资源。</p>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="主导航">
+        <button class="active" data-nav="terminal">终端</button>
+        <button data-nav="contracts">契约</button>
+        <button data-nav="companion">伙伴</button>
+        <button data-nav="archive">档案</button>
+        <button data-nav="settings">设置</button>
+      </nav>
+    </div>
+
+    <dialog id="submit-dialog">
+      <form method="dialog" id="submit-form">
+        <input type="hidden" name="taskId">
+        <p class="eyebrow">TASK SUBMISSION</p>
+        <h2 id="submit-title">提交任务</h2>
+        <p id="submit-condition" class="muted"></p>
+        <div id="verification-slot"></div>
+        <label>
+          结算备注
+          <textarea name="note" maxlength="160" placeholder="这次执行得怎么样？"></textarea>
+        </label>
+        <div class="dialog-actions">
+          <button value="cancel">取消</button>
+          <button class="primary" value="complete" id="complete-button">确认完成</button>
+          <button class="danger" value="fail">判定失败</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./app.js?v=gui-demo-1"></script>
+  </body>
+</html>

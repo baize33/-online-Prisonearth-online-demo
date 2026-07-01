@@ -1,0 +1,11 @@
+{
+  "name": "dijiu-online",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env.local server.mjs",
+    "check": "node --check app.js && node --check characters.js && node --check server.mjs && node --check sw.js",
+    "test": "node --test --test-isolation=none tests/*.test.mjs"
+  }
+}
