@@ -126,7 +126,7 @@ PORT=4173
 
 ### Overview
 
-Dijiu Online is a life-RPG demo that turns real-world actions into task contracts. It is not a normal to-do list. The intended loop is:
+Prisonearth Online is a life-RPG demo that turns real-world actions into task contracts. It is not a normal to-do list. The intended loop is:
 
 ```text
 Create a task contract
